@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-box {
+            width: 300px;
+            padding: 25px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        h3 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 2px solid #999;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #007bff;
+        }
+
+        button {
+            width: 90%;
+            padding: 10px;
+            margin-top: 30px;
+            border: 2px solid #007bff;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #999;
+            border-color: #999;
+            cursor: not-allowed;
+        }
+
+        p {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h3>Login</h3>
+
+    <input id="u" placeholder="Username">
+    <input id="p" type="password" placeholder="Password">
+
+    <button id="btn" onclick="login()">Login</button>
+
+    <p id="m"></p>
+</div>
+
+<script>
+var tries = 3;
+var locked = false;
+
+function login() {
+
+    if (locked) {
+        m.innerHTML = "<span style='color:red'>Please wait 5 minutes and try again</span>";
+        return;
+    }
+
+    if (u.value == "" || p.value == "") {
+        m.innerHTML = "<span style='color:red'>Please enter username and password</span>";
+    }
+    else if (u.value == "admin" && p.value == "1234") {
+        m.innerHTML = "<span style='color:green'>Login successful</span>";
+    }
+    else {
+        tries--;
+
+        if (tries > 0) {
+            m.innerHTML =
+            "<span style='color:red'>Invalid credentials. Attempts left: " + tries + "</span>";
+        } else {
+            m.innerHTML =
+            "<span style='color:red'>Too many attempts. Try again after 5 minutes</span>";
+
+            locked = true;
+            btn.disabled = true;
+
+            setTimeout(function () {
+                tries = 3;
+                locked = false;
+                btn.disabled = false;
+                m.innerHTML = "";
+            }, 300000);
+        }
+    }
+}
+</script>
+
+</body>
+</html>
